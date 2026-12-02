@@ -1,0 +1,71 @@
+{
+  "comment": "Example retex manifest. Copy to <asset_id>.json, replace every /path/to/... and every object, bone and track name with your own. Field reference: README.md#manifest-reference",
+
+  "asset_id": "my_character",
+
+  "source": {
+    "blend": "/path/to/MyCharacter/my_character.blend",
+    "texture_root": "/path/to/MyCharacter/textures"
+  },
+
+  "armature": "root",
+  "fps": 30,
+
+  "modular_pieces": [
+    { "fbx": "/path/to/MyCharacter/modular/SKM_jacket.fbx", "skin_to": "root", "name": "jacket" }
+  ],
+
+  "scale": {
+    "normalize": [ { "object": "SKM_my_character", "meters": 1.8 } ],
+    "resize":    [ { "object": "SM_guitar", "meters": 1.0 } ],
+    "expected_height_m": [1.5, 2.1]
+  },
+  "bake_transforms": true,
+
+  "props": [ { "object": "SM_guitar", "bone": "pelvis" } ],
+  "prop_grip": {
+    "object": "SM_guitar",
+    "neck_bone": "hand_l",
+    "strum_bone": "hand_r",
+    "clip": "play_guitar",
+    "frame": 60,
+    "grip_center": 0.30,
+    "grip_out": 0.0,
+    "flip_face": false,
+    "flip_neck": false
+  },
+
+  "prim_name": "MyCharacter",
+  "master_clip": "play_guitar",
+  "clips": [
+    { "track": "idle",  "role": "idle" },
+    { "track": "wave",  "role": "emote" },
+    { "track": "cheer", "role": "emote" }
+  ],
+
+  "outfits": [
+    { "id": 1, "name": "Classic", "char_set": "character/set_1", "prop_set": "guitar/set_1" },
+    { "id": 2, "name": "Neon",    "char_set": "character/set_2", "prop_set": "guitar/set_2" }
+  ],
+  "default_outfit": 1,
+
+  "output": {
+    "max_tex": 2048,
+    "crush": true,
+    "app_bundle_dir": "/path/to/MyApp/Resources/Characters"
+  },
+
+  "texture_conventions": {
+    "fallback_expected": []
+  },
+
+  "runtime": {
+    "scale": 0.4,
+    "position": [0, -0.28, 0],
+    "front_align_z": 0.05
+  },
+
+  "baseline": {
+    "device_dancing_verified": null
+  }
+}

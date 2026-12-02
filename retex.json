@@ -1,0 +1,30 @@
+{
+  "comment": "retex naming-convention config. Maps Unreal-style texture suffixes to Principled BSDF channels and derives the texture slot key from Blender material names.",
+
+  "texture_pattern": "^T_(?P<slot>.+)_(?P<channel>BaseColor|Normal|OcclusionRoughnessMetallic|Emissive|Alfa)\\.(png|jpg|jpeg)$",
+
+  "channel_map": {
+    "BaseColor":                   { "key": "base_color", "colorspace": "sRGB" },
+    "OcclusionRoughnessMetallic":  { "key": "orm",        "colorspace": "Non-Color" },
+    "Normal":                      { "key": "normal",     "colorspace": "Non-Color" },
+    "Emissive":                    { "key": "emissive",   "colorspace": "sRGB" },
+    "Alfa":                        { "key": "alpha",      "colorspace": "Non-Color" }
+  },
+
+  "slot_patterns": [
+    "^M_(?P<slot>.+?)_set_\\d+_Inst(?:_\\d+)?$",
+    "^M_(?P<slot>.+?)$"
+  ],
+
+  "slot_aliases": {
+    "guitar": "gitar"
+  },
+
+  "ignore_materials": [],
+
+  "fallback_material": {
+    "base_color": [0.5, 0.5, 0.5, 1.0],
+    "roughness": 0.8,
+    "metallic": 0.0
+  }
+}

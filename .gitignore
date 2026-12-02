@@ -1,0 +1,16 @@
+# build outputs
+build/
+__pycache__/
+*.pyc
+*.blend1
+
+# local usd-core interpreter (a venv, or a symlink to one)
+.retex-venv
+
+# verify gate binary, compiled on first use from verify_usdz.swift
+verify_usdz
+
+# private, never-published notes
+/private/
+
+.DS_Store
